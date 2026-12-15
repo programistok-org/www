@@ -15,6 +15,8 @@ const archiveUrl = `${base}2026`;
 const canonical = new URL('/', Astro.site);
 // og.jpg is a 1200×630 capture of the hero without the top bar and buttons; re-take it when the hero changes
 const ogImage = new URL('/hack-a-stok/og.jpg', Astro.site);
+// build time = last site deploy (any push to main), not the last change to this page
+const updatedAt = new Date().toISOString();
 
 const companiesFormUrl =
   'https://docs.google.com/forms/d/e/1FAIpQLSfJtN3HhNF-XEplfgfdKXxdLIK2NE6sY1-sl4yYt9RjOzf26g/viewform';
@@ -171,6 +173,7 @@ const audiences = [
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Programistok" />
     <meta property="og:locale" content="pl_PL" />
+    <meta property="og:updated_time" content={updatedAt} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
